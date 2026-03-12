@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BMI Health Checker</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: #E6E6FA;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:#F8F4FF;
+padding:30px;
+border-radius:12px;
+width:350px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+color:#6A5ACD;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+background:#9370DB;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#7A5ACD;
+}
+
+#formBox{
+display:none;
+}
+
+</style>
+
+<script>
+
+function showForm(){
+document.getElementById("homeBox").style.display="none";
+document.getElementById("formBox").style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="homeBox">
+
+<h2>BMI Health Checker</h2>
+<p>Check your BMI and get health tips</p>
+
+<button onclick="showForm()">Calculate BMI</button>
+
+</div>
+
+<div id="formBox">
+
+<h2>BMI Calculator</h2>
+
+<form action="/bmi" method="POST">
+
+<input type="number" name="age" placeholder="Enter Age" required>
+
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="number" step="0.01" name="h" placeholder="Height (m)" required>
+
+<input type="number" step="0.1" name="w" placeholder="Weight (kg)" required>
+
+<select name="activity">
+<option>Low Activity</option>
+<option>Moderate Activity</option>
+<option>High Activity</option>
+</select>
+
+<br><br>
+
+<button type="submit">Calculate</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
